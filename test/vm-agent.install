@@ -50,7 +50,9 @@ case "$FLIGHTCTL_CHANNEL" in
 esac
 
 # ── Install pre-built RPM (uploaded by image-customize) ──────────────
-rpm -U --force --verbose /var/tmp/flightctl-onboarding-*.noarch.rpm
+# Fedora 45's rpm 6 rejects unsigned packages; the test RPM is built
+# locally and has no signature.
+rpm -U --force --nosignature --verbose /var/tmp/flightctl-onboarding-*.noarch.rpm
 
 # ── Disable Ethernet access point for test VMs ──────────────────────
 # The onboarding setup service reconfigures the first Ethernet interface
