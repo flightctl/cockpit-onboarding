@@ -16,7 +16,9 @@ permissions:
 jobs:
   build-rpm:
     name: Build RPM
-    runs-on: ubuntu-latest
+    # Pin to Ubuntu 24.04: ubuntu-latest moved to 26.04, where qemu-kvm has
+    # no installation candidate and the VM test dependencies cannot be installed.
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - name: Checkout code
@@ -41,7 +43,7 @@ jobs:
   integration-tests:
     name: "${{ matrix.os }} integration tests"
     needs: [build-rpm]
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 60
     strategy:
       fail-fast: false
