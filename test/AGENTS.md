@@ -28,7 +28,7 @@ Tests run against QEMU VMs built with `bots/image-customize`. Each image is a qc
 | `make vm-services`   | `test/images/fedora-44-services`    | Fedora 44 VM with flightctl-services (API, DB, KV, PAM issuer) pre-pulled via podman. Provides a self-contained Flight Control backend for enrollment e2e tests. Always Fedora-based. |
 | `make vm-network-services` | `test/images/fedora-44-network-services` | Fedora 44 VM with Squid HTTP proxy and chrony NTP server. Used by network-services e2e tests. Always Fedora-based. |
 
-The `TEST_OS` variable controls which OS is used for the agent VM (default: `fedora-44`). Supported values: `fedora-44`, `centos-9-stream`, `centos-10`. Services VMs are always Fedora-based regardless of `TEST_OS`.
+The `TEST_OS` variable controls which OS is used for the agent VM (default: `fedora-44`). Supported values: `fedora-44`, `fedora-45`, `centos-9-stream`, `centos-10`. Services VMs are always Fedora-based regardless of `TEST_OS`.
 
 Flight Control packages default to the stable RPM repository. Set `FLIGHTCTL_CHANNEL=latest` with the `make vm-agent`, `make vm-services`, or `make deploy-test-vm` targets to use the COPR development repository.
 

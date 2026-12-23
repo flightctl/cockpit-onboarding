@@ -24,6 +24,7 @@ jobs:
     trigger: pull_request
     targets:
       - fedora-44-x86_64
+      - fedora-45-x86_64
       - epel-9-x86_64
       - epel-10-x86_64
     module_hotfixes: true
@@ -39,6 +40,7 @@ jobs:
     preserve_project: true
     targets: &copr_targets
       - fedora-44-x86_64
+      - fedora-45-x86_64
       - epel-9-x86_64
       - epel-10-x86_64
 
