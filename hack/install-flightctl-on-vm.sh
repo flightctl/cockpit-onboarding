@@ -69,7 +69,10 @@ sudo dnf config-manager addrepo --from-repofile="${FLIGHTCTL_REPO_URL}"
 
 DNF_ARGS=()
 if [[ "$FLIGHTCTL_CHANNEL" == stable ]]; then
-    DNF_ARGS+=(--exclude='flightctl-*-*rc*')
+    # Anchor the RC exclusion to the ~rc version suffix. A bare *rc* also
+    # matches the noarch architecture on DNF5 (Fedora 45+), which filters
+    # out flightctl-selinux and breaks the agent install.
+    DNF_ARGS+=(--exclude='flightctl-*-*~*rc*')
 fi
 
 if ! sudo dnf install -y "${DNF_ARGS[@]}" "${PACKAGES[@]}"; then

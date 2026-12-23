@@ -74,7 +74,10 @@ else
     dnf config-manager --add-repo "${FLIGHTCTL_REPO_URL}"
 fi
 if [ "$FLIGHTCTL_CHANNEL" = stable ]; then
-    dnf install -y --exclude='flightctl-*-*rc*' flightctl-agent flightctl-cli
+    # Anchor the RC exclusion to the ~rc version suffix. A bare *rc* also
+    # matches the noarch architecture on DNF5 (Fedora 45+), which filters
+    # out flightctl-selinux and breaks the agent install.
+    dnf install -y --exclude='flightctl-*-*~*rc*' flightctl-agent flightctl-cli
 else
     dnf install -y flightctl-agent flightctl-cli
 fi
